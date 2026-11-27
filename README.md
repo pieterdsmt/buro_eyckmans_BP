@@ -2,6 +2,18 @@
 
 Deze map is klaar om als offline webapp via GitHub Pages te publiceren.
 
+## Mobiele versie 10
+
+- Stille modus met checklist per geselecteerde ruimte, materiaal, afwerking,
+  vaststelling en snelle plaatskeuzes
+- De bestaande structuur en groepskeuze blijven behouden; ruimtes kunnen ook
+  geselecteerd, hernoemd en omhoog/omlaag verplaatst worden met hun beschrijving
+- Een vinkje betekent vastgelegd, niet goedgekeurd; zonder beoordeling wordt
+  `Toestand niet beoordeeld` opgenomen
+- Bestaande lokale dossiers, eigen groepen, deelknoppen en TXT-back-up blijven
+  behouden; de offlinecache wordt vernieuwd zonder lokale dossieropslag te wissen
+- Open de site online opnieuw om de update te ontvangen; bewaar vooraf een TXT-back-up
+
 ## Publiceren op GitHub
 
 1. Maak op GitHub een nieuwe repository, bijvoorbeeld `pb-opname`.
