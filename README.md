@@ -2,26 +2,24 @@
 
 Deze map is klaar om als offline webapp via GitHub Pages te publiceren.
 
-## Mobiele versie 10
+## Aanpassingen op de bestaande online versie
 
-- Stille modus met checklist per geselecteerde ruimte, materiaal, afwerking,
-  vaststelling en snelle plaatskeuzes
-- De bestaande structuur en groepskeuze blijven behouden; ruimtes kunnen ook
-  geselecteerd, hernoemd en omhoog/omlaag verplaatst worden met hun beschrijving
-- Een vinkje betekent vastgelegd, niet goedgekeurd; zonder beoordeling wordt
-  `Toestand niet beoordeeld` opgenomen
+- Gebaseerd op de [huidige GitHub Pages-versie](https://pieterdsmt.github.io/buro_eyckmans_BP/),
+  zonder stille modus.
+- **Extra info** staat bovenaan en dient als optioneel mailonderwerp; leeg
+  behoudt het standaardonderwerp. De verzendknoppen staan onderaan.
+- De inklapbare structuur staat onder de opnametekst en krijgt een pijltje
+  dat omdraait bij uitklappen. Toevoegknoppen kleuren
+  kort rood na een geslaagde toevoeging, zonder naar de tekst te springen.
 - Bestaande lokale dossiers, eigen groepen, deelknoppen en TXT-back-up blijven
   behouden; de offlinecache wordt vernieuwd zonder lokale dossieropslag te wissen
 - Open de site online opnieuw om de update te ontvangen; bewaar vooraf een TXT-back-up
 
-## GitHub Pages
+## Publiceren op GitHub
 
-Deze mobiele website staat in de repository
-[`pieterdsmt/buro_eyckmans_BP`](https://github.com/pieterdsmt/buro_eyckmans_BP)
-en is bereikbaar via
-[`https://pieterdsmt.github.io/buro_eyckmans_BP/`](https://pieterdsmt.github.io/buro_eyckmans_BP/).
-Werk de bestanden in deze map bij en commit ze naar `main`; GitHub Pages publiceert
-de wijziging automatisch.
+Vervang `index.html` en `sw.js` in de bestaande
+[GitHub-repository](https://github.com/pieterdsmt/buro_eyckmans_BP). Open na
+de GitHub Pages-deploy de bestaande link opnieuw terwijl de iPad online is.
 
 ## Installeren en offline gebruiken op iPad
 

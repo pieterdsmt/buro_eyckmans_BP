@@ -1,4 +1,4 @@
-const CACHE_NAME = "pb-opname-v10-stille-structuur";
+const CACHE_NAME = "pb-opname-v6";
 const APP_SHELL = [
   "./",
   "./index.html",

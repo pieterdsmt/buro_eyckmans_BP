@@ -27,6 +27,10 @@
   .sectie { background:var(--wit); border-radius:16px; margin:14px 14px 0; box-shadow:0 1px 4px rgba(0,0,0,0.08); overflow:hidden; }
   .sectie-header { padding:13px 18px 11px; border-bottom:1px solid #f0f0f0; display:flex; align-items:center; gap:8px; }
   .sectie-header h2 { font-size:0.85rem; font-weight:700; text-transform:uppercase; letter-spacing:0.05em; }
+  .structuur-kop { cursor:pointer; justify-content:space-between; list-style:none; }
+  .structuur-kop::-webkit-details-marker { display:none; }
+  .structuur-pijl { width:0.55em; height:0.55em; border-right:2px solid; border-bottom:2px solid; transform:rotate(45deg); }
+  details[open] > .structuur-kop .structuur-pijl { transform:rotate(225deg); }
   .sectie-body { padding:14px 16px; }
 
 
@@ -40,6 +44,7 @@
   /* VERDIEPING TABS */
     .groep-select { width:100%; min-height:44px; margin:8px 0 12px; padding:10px; font:inherit; border:1.5px solid #d0d0d0; border-radius:10px; background:white; color:var(--donker); }
     .structuur-rij { padding:8px 0; border-bottom:1px solid #eee; }
+    button.toegevoegd { background:#b51d27 !important; color:#fff !important; }
     .structuur-rij select { margin:5px 0 0; }
     .structuur-groep { margin-top:12px; font-size:0.9rem; }
     .structuur-tip { margin-top:10px; font-size:0.82rem; line-height:1.5; color:#555; }
@@ -166,6 +171,15 @@
   <div class="status-pill" id="netStatus">● Online</div>
 </header>
 
+<!-- EXTRA INFO -->
+<div class="sectie">
+  <div class="sectie-header"><h2>Extra info</h2></div>
+  <div class="sectie-body">
+    <label for="extraInfo">Mailonderwerp (optioneel)</label>
+    <input id="extraInfo" class="groep-select" type="text" placeholder="Bijv. Kerkstraat 12 — eigenaar: Janssens" oninput="bewaarStatus()">
+  </div>
+</div>
+
 <!-- VERDIEPING -->
 <div class="sectie" id="verdiepingSectie">
   <div class="sectie-header"><h2>🏢 Groepering (optioneel)</h2></div>
@@ -183,21 +197,14 @@
     </select>
     <div class="verd-eigen">
       <input type="text" id="eigenVerd" placeholder="Nieuwe groep (bv. Appartement 2, Bijgebouw)">
-      <button onclick="voegVerdiepingToe()">+ Toevoegen</button>
+      <button onclick="voegVerdiepingToe(this)">+ Toevoegen</button>
     </div>
     <p class="structuur-tip">Voor een appartement is een verdieping niet nodig. Kies alleen een groep als u ruimtes wilt bundelen. Een groep kiezen voegt nog geen tekst toe.</p>
   </div>
 </div>
 
-<div class="sectie">
-  <div class="sectie-header"><h2>Werkwijze</h2></div>
-  <div class="sectie-body">
-    <label><input id="stilleModus" type="checkbox" onchange="wisselStilleModus()"> Stille modus — invoeren zonder praten</label>
-    <p class="structuur-tip">Selecteer een bestaande ruimte in de structuur of voeg een ruimte toe. De stille checklist volgt de geselecteerde ruimte.</p>
-  </div>
-</div>
 <!-- INSPREKEN -->
-<div class="sectie" id="spraakSectie">
+<div class="sectie">
   <div class="sectie-header">
     <h2>🎙️ Inspreken</h2>
     <span class="badge-opname" id="badgeOpname">● OPNAME ACTIEF</span>
@@ -219,103 +226,51 @@
   <div class="sectie-header"><h2 id="locatieTitel">🏠 Kamer toevoegen</h2></div>
   <div class="sectie-body">
     <div class="kamer-grid" id="kamerKeuzes">
-      <button class="kamer-btn" onclick="voegKamerToe('Inkom')">🚪 Inkom</button>
-      <button class="kamer-btn" onclick="voegKamerToe('Woonkamer')">🛋️ Woonkamer</button>
-      <button class="kamer-btn" onclick="voegKamerToe('Keuken')">🍳 Keuken</button>
-      <button class="kamer-btn" onclick="voegKamerToe('Eetkamer')">🍽️ Eetkamer</button>
-      <button class="kamer-btn" onclick="voegKamerToe('Badkamer')">🚿 Badkamer</button>
-      <button class="kamer-btn" onclick="voegKamerToe('Toilet')">🚽 Toilet</button>
-      <button class="kamer-btn" onclick="voegKamerToe('Slaapkamer 1')">🛏️ Slaapkamer 1</button>
-      <button class="kamer-btn" onclick="voegKamerToe('Slaapkamer 2')">🛏️ Slaapkamer 2</button>
-      <button class="kamer-btn" onclick="voegKamerToe('Slaapkamer 3')">🛏️ Slaapkamer 3</button>
-      <button class="kamer-btn" onclick="voegKamerToe('Berging')">📦 Berging</button>
-      <button class="kamer-btn" onclick="voegKamerToe('Garage')">🚗 Garage</button>
-      <button class="kamer-btn" onclick="voegKamerToe('Kelder')">🪜 Kelder</button>
-      <button class="kamer-btn" onclick="voegKamerToe('Zolder')">🏚️ Zolder</button>
-      <button class="kamer-btn" onclick="voegKamerToe('Tuin')">🌿 Tuin</button>
-      <button class="kamer-btn" onclick="voegKamerToe('Terras')">☀️ Terras</button>
-      <button class="kamer-btn" onclick="voegKamerToe('Gang')">🚶 Gang</button>
+      <button class="kamer-btn" onclick="voegKamerToe('Inkom', this)">🚪 Inkom</button>
+      <button class="kamer-btn" onclick="voegKamerToe('Woonkamer', this)">🛋️ Woonkamer</button>
+      <button class="kamer-btn" onclick="voegKamerToe('Keuken', this)">🍳 Keuken</button>
+      <button class="kamer-btn" onclick="voegKamerToe('Eetkamer', this)">🍽️ Eetkamer</button>
+      <button class="kamer-btn" onclick="voegKamerToe('Badkamer', this)">🚿 Badkamer</button>
+      <button class="kamer-btn" onclick="voegKamerToe('Toilet', this)">🚽 Toilet</button>
+      <button class="kamer-btn" onclick="voegKamerToe('Slaapkamer 1', this)">🛏️ Slaapkamer 1</button>
+      <button class="kamer-btn" onclick="voegKamerToe('Slaapkamer 2', this)">🛏️ Slaapkamer 2</button>
+      <button class="kamer-btn" onclick="voegKamerToe('Slaapkamer 3', this)">🛏️ Slaapkamer 3</button>
+      <button class="kamer-btn" onclick="voegKamerToe('Berging', this)">📦 Berging</button>
+      <button class="kamer-btn" onclick="voegKamerToe('Garage', this)">🚗 Garage</button>
+      <button class="kamer-btn" onclick="voegKamerToe('Kelder', this)">🪜 Kelder</button>
+      <button class="kamer-btn" onclick="voegKamerToe('Zolder', this)">🏚️ Zolder</button>
+      <button class="kamer-btn" onclick="voegKamerToe('Tuin', this)">🌿 Tuin</button>
+      <button class="kamer-btn" onclick="voegKamerToe('Terras', this)">☀️ Terras</button>
+      <button class="kamer-btn" onclick="voegKamerToe('Gang', this)">🚶 Gang</button>
     </div>
     <div class="kamer-grid" id="openbaarKeuzes" hidden>
-      <button class="kamer-btn" onclick="voegKamerToe('Voetpad')">Voetpad</button>
-      <button class="kamer-btn" onclick="voegKamerToe('Boordsteen')">Boordsteen</button>
-      <button class="kamer-btn" onclick="voegKamerToe('Goot')">Goot</button>
-      <button class="kamer-btn" onclick="voegKamerToe('Rijweg')">Rijweg</button>
+      <button class="kamer-btn" onclick="voegKamerToe('Voetpad', this)">Voetpad</button>
+      <button class="kamer-btn" onclick="voegKamerToe('Boordsteen', this)">Boordsteen</button>
+      <button class="kamer-btn" onclick="voegKamerToe('Goot', this)">Goot</button>
+      <button class="kamer-btn" onclick="voegKamerToe('Rijweg', this)">Rijweg</button>
     </div>
     <div class="kamer-eigen">
       <input type="text" id="eigenKamer" placeholder="Eigen kamer (bv. Wasplaats, Bureau...)">
-      <button onclick="voegEigenKamerToe()">+ Toevoegen</button>
+      <button onclick="voegEigenKamerToe(this)">+ Toevoegen</button>
     </div>
   </div>
-</div>
-
-<div class="sectie">
-  <div class="sectie-header"><h2>Structuur van het verslag</h2></div>
-  <div class="sectie-body" id="structuurOverzicht" aria-live="polite"></div>
 </div>
 
 <!-- EXTRA ZAKEN -->
-<div class="sectie" id="stilleInvoer" hidden>
-  <div class="sectie-header"><h2>Stil werken — checklist per ruimte</h2></div>
-  <div class="sectie-body">
-    <p id="stilleRuimte"></p>
-    <div id="stilChecklist" class="kamer-grid" aria-label="Onderdelen van deze ruimte"></div>
-    <p id="stilVoortgang" class="structuur-tip"></p>
-    <details><summary>Wat is al vastgelegd in deze ruimte?</summary><pre id="stilOverzicht" style="white-space:pre-wrap; font:inherit;"></pre></details>
-    <label for="stilOnderdeel">Onderdeel</label>
-    <input id="stilOnderdeel" class="groep-select" placeholder="Bijvoorbeeld Muur 1, Vloer of Boordsteen">
-    <label for="stilMateriaal">Materiaal</label>
-    <select id="stilMateriaal" class="groep-select" onchange="toonStilVoorbeeld()">
-      <option value="">Niet gekozen</option>
-      <option>Keramische tegels</option><option>Natuursteen</option>
-      <option>Laminaat</option><option>Parket</option><option>Vinyl</option>
-      <option>Beton</option><option>Pleisterwerk</option><option>Behang</option>
-      <option>Hout</option><option>Pvc</option><option>Aluminium</option>
-    </select>
-    <label for="stilAfwerking">Afwerking</label>
-    <select id="stilAfwerking" class="groep-select" onchange="toonStilVoorbeeld()">
-      <option value="">Niet gekozen</option><option>Wit geschilderd</option>
-      <option>Geschilderd</option><option>Betegeld</option><option>Behangen</option>
-      <option>Onbehandeld</option><option>Ongepleisterd</option>
-    </select>
-    <p id="stilVoorbeeld" aria-live="polite"></p>
-    <label for="stilBeschrijving">Aanvullende beschrijving (optioneel)</label>
-    <textarea id="stilBeschrijving" style="min-height:80px" placeholder="Aanvullende beschrijving"></textarea>
-    <label for="stilVaststelling">Vaststelling</label>
-    <select id="stilVaststelling" class="groep-select">
-      <option value="">Alleen beschrijving — toestand nog niet beoordeeld</option>
-      <option>Geen opmerkingen</option>
-      <option>Kras</option><option>Barst</option><option>Vlek</option>
-      <option>Loszittend element</option><option>Ontbrekend element</option>
-      <option>Afbladdering</option><option>Niet toegankelijk</option>
-    </select>
-    <label for="stilPlaats">Plaats (optioneel)</label>
-    <input id="stilPlaats" class="groep-select" placeholder="Bijvoorbeeld boven het raam">
-    <div class="kamer-grid" aria-label="Snelle plaatskeuze">
-      <button class="kamer-btn" onclick="document.getElementById('stilPlaats').value='boven het raam'">Boven raam</button>
-      <button class="kamer-btn" onclick="document.getElementById('stilPlaats').value='naast de deur'">Naast deur</button>
-      <button class="kamer-btn" onclick="document.getElementById('stilPlaats').value='onderaan'">Onderaan</button>
-      <button class="kamer-btn" onclick="document.getElementById('stilPlaats').value='bovenaan'">Bovenaan</button>
-    </div>
-    <label for="stilOmvang">Omvang / aantal (optioneel)</label>
-    <input id="stilOmvang" class="groep-select" placeholder="Bijvoorbeeld circa 30 cm lang">
-    <button class="actie-btn btn-secondair" onclick="voegStilleVaststellingToe()">Voeg vaststelling toe</button>
-  </div>
-</div>
 <div class="sectie">
   <div class="sectie-header"><h2>📌 Extra aantekening</h2></div>
   <div class="sectie-body">
     <div class="extra-grid">
-      <button class="extra-btn" onclick="voegExtraToe('METERSTANDEN')">💧 Meterstanden</button>
-      <button class="extra-btn" onclick="voegExtraToe('SLEUTELS')">🗝️ Sleutels</button>
-      <button class="extra-btn" onclick="voegExtraToe('BUITENGEVEL')">🏠 Buitengevel</button>
-      <button class="extra-btn" onclick="voegExtraToe('DAK')">🏔️ Dak</button>
-      <button class="extra-btn" onclick="voegExtraToe('ALGEMENE TOESTAND')">📋 Alg. toestand</button>
-      <button class="extra-btn" onclick="voegExtraToe('BIJZONDERE OPMERKINGEN')">⚠️ Bijzondere opmerking</button>
+      <button class="extra-btn" onclick="voegExtraToe('METERSTANDEN', this)">💧 Meterstanden</button>
+      <button class="extra-btn" onclick="voegExtraToe('SLEUTELS', this)">🗝️ Sleutels</button>
+      <button class="extra-btn" onclick="voegExtraToe('BUITENGEVEL', this)">🏠 Buitengevel</button>
+      <button class="extra-btn" onclick="voegExtraToe('DAK', this)">🏔️ Dak</button>
+      <button class="extra-btn" onclick="voegExtraToe('ALGEMENE TOESTAND', this)">📋 Alg. toestand</button>
+      <button class="extra-btn" onclick="voegExtraToe('BIJZONDERE OPMERKINGEN', this)">⚠️ Bijzondere opmerking</button>
     </div>
     <div class="extra-eigen">
       <input type="text" id="eigenExtra" placeholder="Eigen aantekening (bv. Lift, Gemeenschappelijke delen...)">
-      <button onclick="voegEigenExtraToe()">+ Toevoegen</button>
+      <button onclick="voegEigenExtraToe(this)">+ Toevoegen</button>
     </div>
   </div>
 </div>
@@ -330,6 +285,14 @@
     <div class="teller"><span id="teller">0</span> tekens · automatisch opgeslagen</div>
   </div>
 </div>
+
+<details class="sectie">
+  <summary class="sectie-header structuur-kop">
+    Structuur van het verslag
+    <span class="structuur-pijl" aria-hidden="true"></span>
+  </summary>
+  <div class="sectie-body" id="structuurOverzicht" aria-live="polite"></div>
+</details>
 
 <!-- VERSTUREN -->
 <div class="sectie">
@@ -346,11 +309,6 @@
 <div class="sectie">
   <div class="sectie-body">
     <button class="actie-btn btn-gevaar" onclick="wis()">🗑️&nbsp; Wis alles — nieuw dossier starten</button>
-    <div id="wisBevestiging" hidden>
-      <p>Alle opnametekst wissen? Bewaar zo nodig eerst een back-up.</p>
-      <button class="actie-btn btn-gevaar" onclick="bevestigWissen()">Ja, wis de opnametekst</button>
-      <button class="actie-btn btn-secondair" onclick="document.getElementById('wisBevestiging').hidden=true">Annuleren</button>
-    </div>
   </div>
 </div>
 
@@ -365,7 +323,6 @@ let bezig = false;
 let volledig = "";
 let huidigeVerdieping = "";
 let eigenVerdiepingen = [];
-let actieveRuimte = null;
 
 function toonPlaatsing() {
   const openbaar = huidigeVerdieping === "Openbaar domein";
@@ -401,7 +358,15 @@ function voegVerdiepingKnopToe(naam, selecteer = false) {
   return btn;
 }
 
-function voegVerdiepingToe() {
+const bevestigingTimers = new WeakMap();
+function bevestigToevoeging(knop) {
+  if (!knop) return;
+  clearTimeout(bevestigingTimers.get(knop));
+  knop.classList.add("toegevoegd");
+  bevestigingTimers.set(knop, setTimeout(() => knop.classList.remove("toegevoegd"), 450));
+}
+
+function voegVerdiepingToe(knop) {
   const inp = document.getElementById("eigenVerd");
   const naam = inp.value.trim();
   if (!naam || /[\r\n[\]]/.test(naam)) { toonToast("Typ een groepsnaam zonder vierkante haken in"); return; }
@@ -414,6 +379,7 @@ function voegVerdiepingToe() {
   toonStructuur();
   inp.value = "";
   toonToast("✅ " + naam + " toegevoegd");
+  bevestigToevoeging(knop);
 }
 
 function selecteerVerdiepingOpNaam(naam) {
@@ -425,42 +391,41 @@ function selecteerVerdiepingOpNaam(naam) {
 }
 
 // ── KAMER ───────────────────────────────────────────────────
-function voegKamerToe(naam) {
-  if (/[\r\n[\]]/.test(naam)) { toonToast("Gebruik een ruimtenaam zonder vierkante haken"); return; }
+function voegKamerToe(naam, knop) {
+  if (/[\r\n[\]]/.test(naam)) { toonToast("Gebruik een ruimtenaam zonder vierkante haken"); return false; }
   volledig += "\n\n--- " + naam.toUpperCase() + " [" + huidigeVerdieping + "] ---\n";
-  actieveRuimte = null;
   const ta = document.getElementById("tekst");
   ta.value = volledig;
   updateTeller();
   ta.scrollTop = ta.scrollHeight;
-  ta.focus();
   toonToast("🏠 " + naam + " toegevoegd");
+  bevestigToevoeging(knop);
+  return true;
 }
 
-function voegEigenKamerToe() {
+function voegEigenKamerToe(knop) {
   const inp = document.getElementById("eigenKamer");
   const naam = inp.value.trim();
   if (!naam) { toonToast("Typ eerst een naam in"); return; }
-  voegKamerToe(naam);
-  inp.value = "";
+  if (voegKamerToe(naam, knop)) inp.value = "";
 }
 
 // ── EXTRA ────────────────────────────────────────────────────
-function voegExtraToe(label) {
+function voegExtraToe(label, knop) {
   volledig += "\n\n>>> " + label + " <<<\n";
   const ta = document.getElementById("tekst");
   ta.value = volledig;
   updateTeller();
   ta.scrollTop = ta.scrollHeight;
-  ta.focus();
   toonToast("📌 " + label + " toegevoegd");
+  bevestigToevoeging(knop);
 }
 
-function voegEigenExtraToe() {
+function voegEigenExtraToe(knop) {
   const inp = document.getElementById("eigenExtra");
   const naam = inp.value.trim();
   if (!naam) { toonToast("Typ eerst een naam in"); return; }
-  voegExtraToe(naam.toUpperCase());
+  voegExtraToe(naam.toUpperCase(), knop);
   inp.value = "";
 }
 
@@ -536,97 +501,6 @@ function leesRuimtes() {
   return ruimtes;
 }
 
-function wisselStilleModus() {
-  const stil = document.getElementById("stilleModus").checked;
-  if (stil) stopMic();
-  document.getElementById("spraakSectie").hidden = stil;
-  document.getElementById("stilleInvoer").hidden = !stil;
-}
-
-function ruimteEinde(ruimte, regels) {
-  let einde = ruimte.regel + 1;
-  while (einde < regels.length && !/^(?:--- .+ ---|========== .+ ==========|>>> .+ <<<)$/.test(regels[einde].trim())) einde++;
-  return einde;
-}
-
-function werkChecklistBij() {
-  const ruimtes = leesRuimtes();
-  if (actieveRuimte === null || actieveRuimte < 0 || actieveRuimte >= ruimtes.length) actieveRuimte = ruimtes.length - 1;
-  const ruimte = ruimtes[actieveRuimte];
-  const regels = volledig.split("\n");
-  const inhoud = ruimte ? regels.slice(ruimte.regel + 1, ruimteEinde(ruimte, regels)).join("\n").trim() : "";
-  document.getElementById("stilleRuimte").textContent = ruimte
-    ? "Huidige ruimte: " + ruimte.naam + " [" + ruimte.groep + "]"
-    : "Kies eerst een kamer of locatie";
-  const checklist = document.getElementById("stilChecklist");
-  checklist.replaceChildren();
-  let teller = 0;
-  for (const naam of ["Vloer en plafond", "Vloer", "Plafond", "Muur 1", "Muur 2", "Muur 3", "Muur 4", "Ramen", "Deuren"]) {
-    const aanwezig = inhoud.split("\n").some(lijn => lijn.trim().toLowerCase() === naam.toLowerCase() + ":");
-    if (aanwezig) teller++;
-    const knop = document.createElement("button");
-    knop.className = "kamer-btn";
-    knop.textContent = (aanwezig ? "✓ " : "○ ") + naam;
-    knop.setAttribute("aria-label", naam + (aanwezig ? " — vastgelegd" : " — nog niet vastgelegd"));
-    knop.onclick = () => {
-      document.getElementById("stilOnderdeel").value = naam;
-      document.getElementById("stilOnderdeel").scrollIntoView({block:"center", behavior:"smooth"});
-    };
-    checklist.appendChild(knop);
-  }
-  document.getElementById("stilVoortgang").textContent = teller + " rubrieken vastgelegd. Een vinkje betekent vastgelegd, niet automatisch goedgekeurd.";
-  document.getElementById("stilOverzicht").textContent = inhoud || "Nog geen vaststellingen in deze ruimte";
-}
-
-function toonStilVoorbeeld() {
-  document.getElementById("stilVoorbeeld").textContent = [
-    document.getElementById("stilMateriaal").value,
-    document.getElementById("stilAfwerking").value
-  ].filter(Boolean).join(" — ");
-}
-
-function voegStilleVaststellingToe() {
-  const ruimte = leesRuimtes()[actieveRuimte];
-  if (!ruimte) { toonToast("Kies eerst een kamer of locatie"); return; }
-  const onderdeel = document.getElementById("stilOnderdeel").value.trim();
-  const beschrijving = ["stilMateriaal", "stilAfwerking", "stilBeschrijving"]
-    .map(id => document.getElementById(id).value.trim()).filter(Boolean).join("\n");
-  const vaststelling = document.getElementById("stilVaststelling").value;
-  if (!onderdeel || (!beschrijving && !vaststelling)) {
-    toonToast("Vul het onderdeel en een beschrijving of vaststelling in");
-    return;
-  }
-  const zin = [vaststelling, document.getElementById("stilPlaats").value.trim(),
-    document.getElementById("stilOmvang").value.trim()].filter(Boolean).join(", ");
-  const notitie = [onderdeel + ":", beschrijving, zin].filter(Boolean);
-  if (!vaststelling) notitie.push("Toestand niet beoordeeld");
-  const regels = volledig.split("\n");
-  regels.splice(ruimteEinde(ruimte, regels), 0, ...notitie, "");
-  document.getElementById("tekst").value = regels.join("\n");
-  updateTeller();
-  for (const id of ["stilMateriaal", "stilAfwerking", "stilBeschrijving", "stilVaststelling", "stilPlaats", "stilOmvang"]) document.getElementById(id).value = "";
-  toonStilVoorbeeld();
-  toonToast("Vaststelling toegevoegd");
-}
-
-function verplaatsRuimte(index, richting) {
-  const ruimtes = leesRuimtes();
-  const ruimte = ruimtes[index];
-  const doel = ruimtes[index + richting];
-  if (!ruimte || !doel) { toonToast("De ruimte kan niet verder verplaatst worden"); return; }
-  const regels = volledig.split("\n");
-  // Behoud geerfde groepen bij het passeren van oude verdiepingskoppen.
-  ruimtes.forEach(r => { regels[r.regel] = "--- " + r.naam + " [" + r.groep + "] ---"; });
-  const einde = ruimteEinde(ruimte, regels);
-  const positie = richting < 0 ? doel.regel : ruimteEinde(doel, regels) - (einde - ruimte.regel);
-  const blok = regels.splice(ruimte.regel, einde - ruimte.regel);
-  regels.splice(positie, 0, ...blok);
-  actieveRuimte = index + richting;
-  document.getElementById("tekst").value = regels.join("\n");
-  updateTeller();
-  toonToast("Ruimte verplaatst — beschrijving behouden");
-}
-
 function toonStructuur() {
   const overzicht = document.getElementById("structuurOverzicht");
   overzicht.replaceChildren();
@@ -636,8 +510,7 @@ function toonStructuur() {
     return;
   }
   const groepen = new Map();
-  ruimtes.forEach((ruimte, index) => {
-    ruimte.index = index;
+  ruimtes.forEach(ruimte => {
     if (!groepen.has(ruimte.groep)) groepen.set(ruimte.groep, []);
     groepen.get(ruimte.groep).push(ruimte);
   });
@@ -653,27 +526,8 @@ function toonStructuur() {
     items.forEach(ruimte => {
       const rij = document.createElement("div");
       rij.className = "structuur-rij";
-      const naam = document.createElement("button");
-      naam.className = "kamer-btn";
-      naam.textContent = (ruimte.index === actieveRuimte ? "✓ " : "") + ruimte.naam;
-      naam.setAttribute("aria-pressed", String(ruimte.index === actieveRuimte));
-      naam.onclick = () => { actieveRuimte = ruimte.index; werkChecklistBij(); toonStructuur(); };
-      const hernoemen = document.createElement("input");
-      hernoemen.className = "groep-select";
-      hernoemen.value = ruimte.naam;
-      hernoemen.setAttribute("aria-label", "Naam voor " + ruimte.naam);
-      hernoemen.onchange = () => {
-        const nieuw = hernoemen.value.trim();
-        if (!nieuw || /[\r\n[\]]/.test(nieuw)) {
-          toonToast("Vul een naam zonder vierkante haken in");
-          hernoemen.value = ruimte.naam;
-          return;
-        }
-        const regels = volledig.split("\n");
-        regels[ruimte.regel] = "--- " + nieuw + " [" + ruimte.groep + "] ---";
-        document.getElementById("tekst").value = regels.join("\n");
-        updateTeller();
-      };
+      const naam = document.createElement("span");
+      naam.textContent = ruimte.naam;
       const keuze = document.createElement("select");
       keuze.className = "groep-select";
       keuze.setAttribute("aria-label", "Groep voor " + ruimte.naam);
@@ -691,15 +545,7 @@ function toonStructuur() {
         updateTeller();
         toonToast("Groep aangepast — beschrijving behouden");
       };
-      rij.append(naam, hernoemen, keuze);
-      for (const [richting, label] of [[-1, "Omhoog"], [1, "Omlaag"]]) {
-        const knop = document.createElement("button");
-        knop.className = "kamer-btn";
-        knop.textContent = label;
-        knop.disabled = ruimte.index + richting < 0 || ruimte.index + richting >= ruimtes.length;
-        knop.onclick = () => verplaatsRuimte(ruimte.index, richting);
-        rij.appendChild(knop);
-      }
+      rij.append(naam, keuze);
       overzicht.appendChild(rij);
     });
   });
@@ -708,18 +554,14 @@ function toonStructuur() {
 function bewaarStatus() {
   const status = {
     tekst: volledig,
+    extraInfo: document.getElementById("extraInfo").value,
     structuurVersie: 3,
     huidigeVerdieping,
     eigenVerdiepingen,
     bijgewerkt: new Date().toISOString()
   };
-  try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(status));
-    localStorage.setItem(LEGACY_STORAGE_KEY, volledig);
-  } catch (e) {
-    console.error("Opname kon niet lokaal worden opgeslagen", e);
-    toonToast("Opslag mislukt — bewaar nu een tekstback-up");
-  }
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(status));
+  localStorage.setItem(LEGACY_STORAGE_KEY, volledig);
 }
 
 function updateTeller() {
@@ -727,7 +569,6 @@ function updateTeller() {
   document.getElementById("teller").textContent = v.length;
   volledig = v;
   bewaarStatus();
-  werkChecklistBij();
   toonStructuur();
 }
 
@@ -753,6 +594,7 @@ function herstelStatus() {
     if (!selecteerVerdiepingOpNaam(huidigeVerdieping)) huidigeVerdieping = "";
     toonPlaatsing();
     volledig = typeof status.tekst === "string" ? status.tekst : "";
+    document.getElementById("extraInfo").value = typeof status.extraInfo === "string" ? status.extraInfo : "";
   } else {
     volledig = localStorage.getItem(LEGACY_STORAGE_KEY) || "";
     toonPlaatsing();
@@ -760,7 +602,6 @@ function herstelStatus() {
 
   document.getElementById("tekst").value = volledig;
   document.getElementById("teller").textContent = volledig.length;
-  werkChecklistBij();
   toonStructuur();
   if (volledig.length > 5) toonToast("📂 Vorige tekst hersteld");
 }
@@ -791,11 +632,11 @@ async function deel() {
   }
 }
 
-async function deelAlsBestand(tekst) {
+async function deelAlsBestand(tekst, titel = "Plaatsbeschrijving " + vandaag()) {
   const bestand = maakTekstBestand(tekst);
   if (navigator.share && navigator.canShare && navigator.canShare({ files: [bestand] })) {
     await navigator.share({
-      title: "Plaatsbeschrijving " + vandaag(),
+      title: titel,
       text: "Plaatsbeschrijving in bijlage.",
       files: [bestand]
     });
@@ -807,11 +648,11 @@ async function deelAlsBestand(tekst) {
 async function stuurMail() {
   const tekst = document.getElementById("tekst").value.trim();
   if (!tekst) { toonToast("Geen tekst om te versturen"); return; }
-  const onderwerp = encodeURIComponent("Plaatsbeschrijving " + vandaag());
+  const onderwerp = document.getElementById("extraInfo").value.trim() || "Plaatsbeschrijving " + vandaag();
 
   if (tekst.length > 1500) {
     try {
-      const gedeeld = await deelAlsBestand(tekst);
+      const gedeeld = await deelAlsBestand(tekst, onderwerp);
       if (gedeeld) {
         toonToast("Kies Mail en adresseer aan " + MAIL);
         return;
@@ -821,7 +662,7 @@ async function stuurMail() {
     }
   }
 
-  window.location.href = "mailto:" + MAIL + "?subject=" + onderwerp + "&body=" + encodeURIComponent(tekst);
+  window.location.href = "mailto:" + MAIL + "?subject=" + encodeURIComponent(onderwerp) + "&body=" + encodeURIComponent(tekst);
 }
 
 async function bewaarTxt() {
@@ -869,16 +710,9 @@ function fbKopieer() {
 }
 
 function wis() {
-  document.getElementById("wisBevestiging").hidden = false;
-}
-
-function bevestigWissen() {
-  stopMic();
-  document.getElementById("wisBevestiging").hidden = true;
-  actieveRuimte = null;
-  for (const id of ["stilOnderdeel", "stilMateriaal", "stilAfwerking", "stilBeschrijving", "stilVaststelling", "stilPlaats", "stilOmvang"]) document.getElementById(id).value = "";
-  toonStilVoorbeeld();
+  if (!confirm("Bent u zeker? Alle tekst en eigen verdiepingen worden gewist.")) return;
   document.getElementById("tekst").value = "";
+  document.getElementById("extraInfo").value = "";
   volledig = "";
   huidigeVerdieping = "";
   eigenVerdiepingen = [];
