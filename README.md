@@ -14,14 +14,14 @@ Deze map is klaar om als offline webapp via GitHub Pages te publiceren.
   behouden; de offlinecache wordt vernieuwd zonder lokale dossieropslag te wissen
 - Open de site online opnieuw om de update te ontvangen; bewaar vooraf een TXT-back-up
 
-## Publiceren op GitHub
+## GitHub Pages
 
-1. Maak op GitHub een nieuwe repository, bijvoorbeeld `pb-opname`.
-2. Upload **de bestanden uit deze map** naar de hoofdmap van de repository.
-3. Open in GitHub: **Settings → Pages**.
-4. Kies bij *Build and deployment*: **Deploy from a branch**.
-5. Selecteer branch **main** en map **/(root)** en klik op **Save**.
-6. Wacht enkele minuten en open de GitHub Pages-link die GitHub toont.
+Deze mobiele website staat in de repository
+[`pieterdsmt/buro_eyckmans_BP`](https://github.com/pieterdsmt/buro_eyckmans_BP)
+en is bereikbaar via
+[`https://pieterdsmt.github.io/buro_eyckmans_BP/`](https://pieterdsmt.github.io/buro_eyckmans_BP/).
+Werk de bestanden in deze map bij en commit ze naar `main`; GitHub Pages publiceert
+de wijziging automatisch.
 
 ## Installeren en offline gebruiken op iPad
 
